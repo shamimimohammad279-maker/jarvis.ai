@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0e27">
+  <meta name="description" content="Jarvis AI - دستیار هوشمند شخصی">
+  <title>Jarvis AI</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">◉</span>
+          <span class="logo-text">JARVIS</span>
+        </div>
+        <button id="closeSidebar" class="icon-btn" aria-label="بستن">✕</button>
+      </div>
+      
+      <button id="newChatBtn" class="new-chat-btn">
+        <span>＋</span> گفتگوی جدید
+      </button>
+      
+      <div class="sidebar-section">
+        <div class="section-title">گفتگوها</div>
+        <div id="chatList" class="chat-list"></div>
+      </div>
+      
+      <div class="sidebar-footer">
+        <button id="settingsBtn" class="sidebar-btn">
+          <span>⚙</span> تنظیمات
+        </button>
+        <button id="themeBtn" class="sidebar-btn">
+          <span id="themeIcon">🌙</span> <span id="themeText">حالت تاریک</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="header">
+        <button id="menuBtn" class="icon-btn" aria-label="منو">☰</button>
+        <div class="header-title">
+          <h1>Jarvis AI</h1>
+          <span id="statusDot" class="status-dot"></span>
+        </div>
+        <button id="clearBtn" class="icon-btn" aria-label="پاک کردن">🗑</button>
+      </header>
+
+      <div id="chatContainer" class="chat-container">
+        <div id="welcome" class="welcome">
+          <div class="welcome-logo">◉</div>
+          <h2>سلام، من جارویس هستم</h2>
+          <p>دستیار هوشمند شخصی شما. چطور می‌تونم کمکتون کنم؟</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="یه برنامه‌ریزی روزانه برام بنویس">📅 برنامه‌ریزی روزانه</button>
+            <button class="suggestion" data-prompt="یه کد جاوااسکریپت برای مرتب‌سازی آرایه بنویس">💻 کد جاوااسکریپت</button>
+            <button class="suggestion" data-prompt="یه متن ایمیل رسمی برای درخواست مرخصی بنویس">✉️ ایمیل رسمی</button>
+            <button class="suggestion" data-prompt="مفهوم هوش مصنوعی رو ساده توضیح بده">🧠 توضیح مفهوم</button>
+          </div>
+        </div>
+        <div id="messages" class="messages"></div>
+      </div>
+
+      <div id="scrollBtn" class="scroll-btn hidden">⬇</div>
+
+      <div class="input-area">
+        <div class="input-wrapper">
+          <textarea id="messageInput" placeholder="پیامت رو بنویس..." rows="1"></textarea>
+          <button id="voiceBtn" class="icon-btn-inline" title="ورودی صوتی">🎤</button>
+          <button id="sendBtn" class="send-btn" disabled>
+            <span>➤</span>
+          </button>
+        </div>
+        <div class="input-footer">
+          <span id="charCount">0 / 4000</span>
+          <span id="modelInfo" class="model-info">مدل: —</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>⚙ تنظیمات</h2>
+          <button id="closeSettings" class="icon-btn">✕</button>
+        </div>
+        
+        <div class="modal-body">
+          <!-- API Settings -->
+          <div class="settings-group">
+            <h3>🔌 تنظیمات API</h3>
+            
+            <label>آدرس Base URL</label>
+            <input type="text" id="apiUrl" placeholder="https://api.openai.com/v1" value="https://api.openai.com/v1">
+            
+            <label>API Key</label>
+            <div class="password-wrapper">
+              <input type="password" id="apiKey" placeholder="sk-...">
+              <button id="toggleApiKey" class="toggle-btn">👁</button>
+            </div>
+            
+            <label>مدل (Model)</label>
+            <input type="text" id="modelName" placeholder="gpt-4o-mini" value="gpt-4o-mini">
+            
+            <div class="preset-buttons">
+              <button class="preset-btn" data-preset="openai">OpenAI</button>
+              <button class="preset-btn" data-preset="groq">Groq</button>
+              <button class="preset-btn" data-preset="openrouter">OpenRouter</button>
+              <button class="preset-btn" data-preset="deepseek">DeepSeek</button>
+              <button class="preset-btn" data-preset="custom">سفارشی</button>
+            </div>
+          </div>
+
+          <!-- Behavior Settings -->
+          <div class="settings-group">
+            <h3>🎯 رفتار مدل</h3>
+            
+            <label>System Prompt</label>
+            <textarea id="systemPrompt" rows="3">تو جارویس هستی، یک دستیار هوشمند، دقیق و مفید. به زبان فارسی پاسخ بده مگر اینکه کاربر زبان دیگری بخواهد.</textarea>
+            
+            <label>Temperature: <span id="tempValue">0.7</span></label>
+            <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7">
+            
+            <label>Max Tokens: <span id="maxTokensValue">2000</span></label>
+            <input type="range" id="maxTokens" min="100" max="8000" step="100" value="2000">
+          </div>
+
+          <!-- UI Settings -->
+          <div class="settings-group">
+            <h3>🎨 ظاهر</h3>
+            
+            <label>فونت</label>
+            <select id="fontSize">
+              <option value="14">کوچک</option>
+              <option value="16" selected>متوسط</option>
+              <option value="18">بزرگ</option>
+            </select>
+            
+            <label class="checkbox-label">
+              <input type="checkbox" id="streamEnabled" checked>
+              <span>پاسخ استریمی (Streaming)</span>
+            </label>
+            
+            <label class="checkbox-label">
+              <input type="checkbox" id="autoScroll" checked>
+              <span>اسکرول خودکار</span>
+            </label>
+          </div>
+
+          <!-- Data Management -->
+          <div class="settings-group">
+            <h3>💾 مدیریت داده</h3>
+            <button id="exportData" class="action-btn">📤 خروجی گرفتن (JSON)</button>
+            <button id="importData" class="action-btn">📥 ورود داده</button>
+            <input type="file" id="importFile" accept=".json" hidden>
+            <button id="clearAllData" class="action-btn danger">🗑 پاک کردن همه داده‌ها</button>
+          </div>
+
+          <div class="settings-group">
+            <h3>ℹ درباره</h3>
+            <p class="about-text">Jarvis AI v1.0.0<br>یک دستیار هوشمند متن‌باز با PWA</p>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="saveSettings" class="save-btn">ذخیره تنظیمات</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

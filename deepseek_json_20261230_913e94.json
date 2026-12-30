@@ -1,0 +1,35 @@
+{
+  "name": "Jarvis AI - دستیار هوشمند",
+  "short_name": "Jarvis",
+  "description": "دستیار هوشمند شخصی با قابلیت‌های ChatGPT",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a0e27",
+  "theme_color": "#6366f1",
+  "lang": "fa",
+  "dir": "rtl",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "گفتگوی جدید",
+      "short_name": "جدید",
+      "url": "./index.html?new=1",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
