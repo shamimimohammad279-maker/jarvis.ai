@@ -38,7 +38,7 @@
 html, body {
   height: 100%;
   overflow: hidden;
-  font-family: 'mikhak', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  font-family: 'mikhak', 'b lotus', Tahoma, system-ui, sans-serif;
   font-size: var(--font-size);
   background: var(--bg-primary);
   color: var(--text-primary);
